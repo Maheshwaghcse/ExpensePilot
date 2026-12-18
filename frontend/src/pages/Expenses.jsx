@@ -14,7 +14,8 @@ import {
   User,
   Calendar,
   Layers,
-  FileImage
+  FileImage,
+  ShieldCheck
 } from 'lucide-react';
 
 const Expenses = () => {
