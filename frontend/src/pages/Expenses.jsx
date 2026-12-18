@@ -175,8 +175,12 @@ const Expenses = () => {
   const canApprove = () => {
     if (!selectedExpense || selectedExpense.status === 'Approved' || selectedExpense.status === 'Rejected') return false;
     
-    // Company Admin has master permission to approve claims at any stage
-    if (user?.role === 'Company Admin') return true;
+    const isClaimOwner =
+      selectedExpense.employeeId?._id === user?.id ||
+      selectedExpense.employeeId === user?.id;
+
+    // Company Admin has master permission to approve others' claims at any stage, but not their own
+    if (user?.role === 'Company Admin') return !isClaimOwner;
 
     const stage = selectedExpense.approvalStage;
     

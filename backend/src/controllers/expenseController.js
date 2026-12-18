@@ -229,12 +229,18 @@ const approveExpense = async (req, res) => {
     }
 
     const currentStage = expense.approvalStage;
+    const isClaimOwner =
+      expense.employeeId?._id?.toString() === req.user.id ||
+      expense.employeeId?.toString() === req.user.id;
     
     // Authorization Check for each workflow stage
     let isAuthorized = false;
 
-    // Company Admin has master permission to approve at any stage
+    // Company Admin has master permission to approve others' claims at any stage, but not their own
     if (req.user.role === 'Company Admin') {
+      if (isClaimOwner) {
+        return res.status(403).json({ error: 'Forbidden: Company Admin cannot approve or reject their own claim' });
+      }
       isAuthorized = true;
     } else if (currentStage === 'Manager') {
       // Find department manager
