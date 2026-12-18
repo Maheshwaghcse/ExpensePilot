@@ -7,5 +7,9 @@
     "build": "npm install --prefix backend",
     "dev": "node run-dev.js",
     "install:all": "npm install --prefix backend && npm install --prefix frontend"
+  },
+  "dependencies": {
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5"
   }
 }

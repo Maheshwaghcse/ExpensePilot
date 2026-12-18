@@ -3,7 +3,7 @@ const router = express.Router();
 const receiptController = require('../controllers/receiptController');
 const { verifyToken } = require('../middleware/auth');
 const enforceTenant = require('../middleware/tenant');
-const upload = require('../middleware/upload');
+const { upload } = require('../middleware/upload');
 
 router.use(verifyToken);
 router.use(enforceTenant);
