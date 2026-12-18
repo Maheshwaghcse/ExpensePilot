@@ -264,7 +264,10 @@ const approveExpense = async (req, res) => {
 
     // Process Decisions
     if (action === 'Approve') {
-      if (currentStage === 'Manager') {
+      if (req.user.role === 'Company Admin') {
+        expense.approvalStage = 'Completed';
+        expense.status = 'Approved';
+      } else if (currentStage === 'Manager') {
         expense.approvalStage = 'HR';
         expense.status = 'Under_Review';
       } else if (currentStage === 'HR') {
